@@ -1,0 +1,102 @@
+{
+  "info": {
+    "name": "Employee Management System (EMS) - ORDS & OIC APIs",
+    "description": "Collection to test ORDS REST endpoints for Autonomous DB and OIC Integration callbacks.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "https://<YOUR-ADB-URL>.oraclecloudapps.com/ords/ems/v1"
+    }
+  ],
+  "item": [
+    {
+      "name": "1. Get All Employees",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/employees/",
+          "host": ["{{base_url}}"],
+          "path": ["employees", ""]
+        }
+      }
+    },
+    {
+      "name": "2. Create New Employee",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"first_name\": \"Kavita\",\n  \"last_name\": \"Sen\",\n  \"email\": \"kavita.sen@company.com\",\n  \"phone\": \"+91 9988776655\",\n  \"job_title\": \"Integration Engineer\",\n  \"dept_id\": 2,\n  \"salary\": 65000,\n  \"manager_email\": \"vikram.patel@company.com\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/employees/",
+          "host": ["{{base_url}}"],
+          "path": ["employees", ""]
+        }
+      }
+    },
+    {
+      "name": "3. Get All Leave Requests",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/leave-requests/",
+          "host": ["{{base_url}}"],
+          "path": ["leave-requests", ""]
+        }
+      }
+    },
+    {
+      "name": "4. Submit Leave Request",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"emp_id\": 1,\n  \"leave_type\": \"CASUAL\",\n  \"start_date\": \"2026-12-10\",\n  \"end_date\": \"2026-12-11\",\n  \"reason\": \"Family function\",\n  \"approver_email\": \"vikram.patel@company.com\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/leave-requests/",
+          "host": ["{{base_url}}"],
+          "path": ["leave-requests", ""]
+        }
+      }
+    },
+    {
+      "name": "5. OIC Callback: Update Leave Status (Approve/Reject)",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"status\": \"APPROVED\",\n  \"comments\": \"Approved by manager via Process Automation task\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/leave-requests/2/status",
+          "host": ["{{base_url}}"],
+          "path": ["leave-requests", "2", "status"]
+        }
+      }
+    }
+  ]
+}

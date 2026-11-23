@@ -60,7 +60,7 @@ CREATE TABLE leave_requests (
     leave_type       VARCHAR2(30) NOT NULL CHECK (leave_type IN ('ANNUAL', 'SICK', 'CASUAL', 'UNPAID')),
     start_date       DATE NOT NULL,
     end_date         DATE NOT NULL,
-    total_days       NUMBER GENERATED ALWAYS AS (end_date - start_date + 1) VIRTUAL,
+    total_days       NUMBER,
     reason           VARCHAR2(500) NOT NULL,
     status           VARCHAR2(20) DEFAULT 'PENDING' CHECK (status IN ('PENDING', 'APPROVED', 'REJECTED', 'CANCELLED')),
     applied_date     TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
@@ -103,5 +103,16 @@ BEGIN
         USER,
         'Status changed from ' || :OLD.status || ' to ' || :NEW.status || '. Comments: ' || :NEW.manager_comments
     );
+END;
+/
+
+-- 7. TRIGGER: Auto-calculate leave total days
+CREATE OR REPLACE TRIGGER trg_calc_leave_days
+BEFORE INSERT OR UPDATE ON leave_requests
+FOR EACH ROW
+BEGIN
+    IF :NEW.start_date IS NOT NULL AND :NEW.end_date IS NOT NULL THEN
+        :NEW.total_days := :NEW.end_date - :NEW.start_date + 1;
+    END IF;
 END;
 /

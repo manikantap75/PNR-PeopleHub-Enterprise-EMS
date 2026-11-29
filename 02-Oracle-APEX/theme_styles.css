@@ -1,0 +1,99 @@
+/* ====================================================================
+   PNR IT SOLUTIONS - PEOPLEHUB ENTERPRISE THEME STYLING
+   Universal Theme 42 CSS Customization matching Blueprint Page 3
+   Colors: Navy #14263F, Blue #315F9E, Light #F3F6FB, Green #17835C
+   ==================================================================== */
+
+:root {
+  --pnr-navy: #14263F;
+  --pnr-blue: #315F9E;
+  --pnr-bg: #F3F6FB;
+  --pnr-green: #17835C;
+  --pnr-card-border: #E1E8F2;
+}
+
+/* Background */
+body, .t-Body, .t-Body-main {
+  background-color: var(--pnr-bg) !important;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+/* Top Navigation Bar */
+.t-Header, .t-Header-branding {
+  background: var(--pnr-navy) !important;
+  color: #FFFFFF !important;
+  box-shadow: 0 2px 8px rgba(20, 38, 63, 0.15);
+}
+
+.t-Header-logo-link {
+  color: #FFFFFF !important;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+/* Left Sidebar Navigation */
+.t-Body-nav, .t-TreeNav {
+  background-color: #0E1A2B !important;
+}
+
+.t-TreeNav .a-TreeView-node--topLevel > .a-TreeView-content {
+  color: #B8C7DB !important;
+  font-weight: 500;
+}
+
+.t-TreeNav .a-TreeView-node--topLevel.is-selected > .a-TreeView-content,
+.t-TreeNav .a-TreeView-node--topLevel:hover > .a-TreeView-content {
+  background-color: var(--pnr-blue) !important;
+  color: #FFFFFF !important;
+  border-radius: 6px;
+}
+
+/* Primary Action Buttons */
+.t-Button--hot, .t-Button--primary {
+  background-color: var(--pnr-blue) !important;
+  border-color: var(--pnr-blue) !important;
+  color: #FFFFFF !important;
+  font-weight: 600;
+  border-radius: 6px;
+  transition: all 0.2s ease-in-out;
+}
+
+.t-Button--hot:hover, .t-Button--primary:hover {
+  background-color: #24497A !important;
+  box-shadow: 0 4px 12px rgba(49, 95, 158, 0.3);
+}
+
+/* Success Buttons & Badges */
+.t-Button--success, .pnr-badge-approved {
+  background-color: var(--pnr-green) !important;
+  color: #FFFFFF !important;
+}
+
+/* KPI Stat Cards (Dashboard) */
+.t-Card, .t-Region--carousel, .t-Region {
+  border: 1px solid var(--pnr-card-border) !important;
+  border-radius: 10px !important;
+  box-shadow: 0 2px 6px rgba(20, 38, 63, 0.04) !important;
+}
+
+.pnr-kpi-value {
+  font-size: 2.4rem;
+  font-weight: 700;
+  color: var(--pnr-navy);
+}
+
+.pnr-kpi-label {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #617794;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* Interactive Grid & Report Headers */
+.a-GV-header, .t-Report-report th {
+  background-color: #E8EEF7 !important;
+  color: var(--pnr-navy) !important;
+  font-weight: 700 !important;
+  border-bottom: 2px solid #CBD8EA !important;
+}

@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions name="PayrollService"
+    targetNamespace="http://xmlns.pnr-itsolutions.com/payroll/service"
+    xmlns="http://schemas.xmlsoap.org/wsdl/"
+    xmlns:tns="http://xmlns.pnr-itsolutions.com/payroll/service"
+    xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+    xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/">
+
+    <types>
+        <xsd:schema targetNamespace="http://xmlns.pnr-itsolutions.com/payroll/service" elementFormDefault="qualified">
+            <xsd:element name="CalculatePayrollRequest">
+                <xsd:complexType>
+                    <xsd:sequence>
+                        <xsd:element name="employeeCode" type="xsd:string"/>
+                        <xsd:element name="payMonth" type="xsd:string"/>
+                        <xsd:element name="daysWorked" type="xsd:int"/>
+                        <xsd:element name="basicSalary" type="xsd:decimal"/>
+                    </xsd:sequence>
+                </xsd:complexType>
+            </xsd:element>
+            <xsd:element name="CalculatePayrollResponse">
+                <xsd:complexType>
+                    <xsd:sequence>
+                        <xsd:element name="grossAmount" type="xsd:decimal"/>
+                        <xsd:element name="taxDeduction" type="xsd:decimal"/>
+                        <xsd:element name="netSalary" type="xsd:decimal"/>
+                        <xsd:element name="status" type="xsd:string"/>
+                    </xsd:sequence>
+                </xsd:complexType>
+            </xsd:element>
+        </xsd:schema>
+    </types>
+
+    <message name="CalculatePayrollInput">
+        <part name="parameters" element="tns:CalculatePayrollRequest"/>
+    </message>
+    <message name="CalculatePayrollOutput">
+        <part name="parameters" element="tns:CalculatePayrollResponse"/>
+    </message>
+
+    <portType name="PayrollPortType">
+        <operation name="calculatePayroll">
+            <input message="tns:CalculatePayrollInput"/>
+            <output message="tns:CalculatePayrollOutput"/>
+        </operation>
+    </portType>
+
+    <binding name="PayrollBinding" type="tns:PayrollPortType">
+        <soap:binding transport="http://schemas.xmlsoap.org/soap/http" style="document"/>
+        <operation name="calculatePayroll">
+            <soap:operation soapAction="calculatePayroll"/>
+            <input><soap:body use="literal"/></input>
+            <output><soap:body use="literal"/></output>
+        </operation>
+    </binding>
+
+    <service name="PayrollService">
+        <port name="PayrollPort" binding="tns:PayrollBinding">
+            <soap:address location="https://soap.pnr-itsolutions.example.invalid/payroll/service"/>
+        </port>
+    </service>
+</definitions>

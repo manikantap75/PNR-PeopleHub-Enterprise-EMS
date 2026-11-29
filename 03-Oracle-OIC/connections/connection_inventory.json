@@ -1,0 +1,38 @@
+{
+  "project": "PNR PeopleHub Enterprise Integration Suite",
+  "version": "1.0.0",
+  "environment": "Oracle Integration Cloud (OIC Gen 3)",
+  "connections": [
+    {
+      "connectionName": "CONN_REST_PEOPLEHUB_ADB",
+      "adapter": "REST",
+      "role": "Trigger and Invoke",
+      "url": "https://<ADB_HOST>.oraclecloudapps.com/ords/peoplehub/v1/",
+      "securityPolicy": "Basic Authentication / OAuth 2.0",
+      "status": "CONFIGURED"
+    },
+    {
+      "connectionName": "CONN_SFTP_BIOMETRIC_ATTENDANCE",
+      "adapter": "FTP",
+      "role": "Invoke",
+      "host": "sftp.pnr-itsolutions.example.invalid",
+      "port": 22,
+      "securityPolicy": "SFTP Public Key Authentication",
+      "status": "CONFIGURED"
+    },
+    {
+      "connectionName": "CONN_OPA_PROCESS_AUTOMATION",
+      "adapter": "Process Automation",
+      "role": "Invoke",
+      "processApp": "LeaveApprovalWorkflow",
+      "status": "CONFIGURED"
+    },
+    {
+      "connectionName": "CONN_SOAP_LEGACY_PAYROLL",
+      "adapter": "SOAP",
+      "role": "Invoke",
+      "wsdl": "schemas/PayrollService.wsdl",
+      "status": "CONFIGURED"
+    }
+  ]
+}

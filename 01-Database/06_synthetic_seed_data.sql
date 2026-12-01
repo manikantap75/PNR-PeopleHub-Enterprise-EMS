@@ -102,12 +102,18 @@ INSERT INTO pnr_salary_details (employee_id, effective_date, basic, allowance, d
 INSERT INTO pnr_salary_details (employee_id, effective_date, basic, allowance, deduction) VALUES (4, DATE '2020-06-20', 150000, 45000, 18000);
 INSERT INTO pnr_salary_details (employee_id, effective_date, basic, allowance, deduction) VALUES (5, DATE '2020-09-01', 120000, 36000, 14400);
 
--- Allocate leave balances
-FOR i IN 1..5 LOOP
-    INSERT INTO pnr_leave_balances (employee_id, leave_type_id, year, allocated_days, consumed_days, reserved_days) VALUES (i, 1, 2026, 12, 2, 0);
-    INSERT INTO pnr_leave_balances (employee_id, leave_type_id, year, allocated_days, consumed_days, reserved_days) VALUES (i, 2, 2026, 10, 1, 0);
-    INSERT INTO pnr_leave_balances (employee_id, leave_type_id, year, allocated_days, consumed_days, reserved_days) VALUES (i, 3, 2026, 15, 4, 0);
-END LOOP;
+-- Allocate leave balances and today's attendance for leadership (1..5)
+BEGIN
+    FOR i IN 1..5 LOOP
+        INSERT INTO pnr_leave_balances (employee_id, leave_type_id, year, allocated_days, consumed_days, reserved_days) VALUES (i, 1, 2026, 12, 2, 0);
+        INSERT INTO pnr_leave_balances (employee_id, leave_type_id, year, allocated_days, consumed_days, reserved_days) VALUES (i, 2, 2026, 10, 1, 0);
+        INSERT INTO pnr_leave_balances (employee_id, leave_type_id, year, allocated_days, consumed_days, reserved_days) VALUES (i, 3, 2026, 15, 4, 0);
+        INSERT INTO pnr_attendance (employee_id, work_date, check_in, check_out, hours_worked, status, source)
+        VALUES (i, TRUNC(SYSDATE), SYSTIMESTAMP - INTERVAL '8' HOUR, SYSTIMESTAMP, 8.0, 'PRESENT', 'WEB');
+    END LOOP;
+    COMMIT;
+END;
+/
 
 -- 8. EXPAND TO 250 DETERMINISTIC SYNTHETIC EMPLOYEES (Page 2 Blueprint Distribution)
 -- Engineering: 120 (Loc 1), Operations: 45 (Loc 4), Finance: 30 (Loc 3), Sales: 30 (Loc 1), HR: 25 (Loc 2)

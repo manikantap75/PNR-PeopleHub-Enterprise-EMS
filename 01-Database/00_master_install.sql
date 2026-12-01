@@ -20,12 +20,12 @@ BEGIN
 END;
 /
 
-PROMPT >>> Database cleaned up. Now run scripts 01 through 07 in order:
-PROMPT 1. 01_core_schema.sql
-PROMPT 2. 02_operations_schema.sql
-PROMPT 3. 03_lifecycle_control_schema.sql
-PROMPT 4. 04_business_logic_packages.sql
-PROMPT 5. 05_views_and_triggers.sql
-PROMPT 6. 06_synthetic_seed_data.sql
-PROMPT 7. 07_ords_rest_apis.sql
-PROMPT >>> All 30 tables, packages, views and seed records will be initialized!
+-- Database cleaned up. Now run scripts 01 through 07 in order:
+-- 1. 01_core_schema.sql
+-- 2. 02_operations_schema.sql
+-- 3. 03_lifecycle_control_schema.sql
+-- 4. 04_business_logic_packages.sql
+-- 5. 05_views_and_triggers.sql
+-- 6. 06_synthetic_seed_data.sql
+-- 7. 07_ords_rest_apis.sql
+-- All 30 tables, packages, views and seed records will be initialized.

@@ -127,6 +127,9 @@ DECLARE
     
     v_emp_id NUMBER;
     v_code   VARCHAR2(20);
+    v_fname  VARCHAR2(50);
+    v_lname  VARCHAR2(50);
+    v_email  VARCHAR2(100);
     v_dept   NUMBER;
     v_desig  NUMBER;
     v_loc    NUMBER;
@@ -134,7 +137,10 @@ DECLARE
     v_sal    NUMBER;
 BEGIN
     FOR i IN 6..250 LOOP
-        v_code := 'PNR' || TO_CHAR(1000 + i);
+        v_code  := 'PNR' || TO_CHAR(1000 + i);
+        v_fname := v_firsts(MOD(i, 30) + 1);
+        v_lname := v_lasts(MOD(i, 20) + 1);
+        v_email := LOWER(v_fname) || '.' || LOWER(v_lname) || TO_CHAR(i) || '@example.invalid';
         
         -- Exact Department Distribution mapping to Blueprint Page 2
         IF i <= 120 THEN
@@ -153,9 +159,9 @@ BEGIN
             employee_code, first_name, last_name, email, phone, dept_id, designation_id, location_id, manager_id, hire_date, status
         ) VALUES (
             v_code,
-            v_firsts(MOD(i, v_firsts.COUNT) + 1),
-            v_lasts(MOD(i, v_lasts.COUNT) + 1),
-            LOWER(v_firsts(MOD(i, v_firsts.COUNT) + 1)) || '.' || LOWER(v_lasts(MOD(i, v_lasts.COUNT) + 1)) || i || '@example.invalid',
+            v_fname,
+            v_lname,
+            v_email,
             '+91 98480' || LPAD(TO_CHAR(i), 5, '0'),
             v_dept,
             v_desig,

@@ -1,8 +1,0 @@
-{
-  "processInstanceId": "OPA-PROC-77412",
-  "requestId": 102,
-  "status": "APPROVED",
-  "approverEmail": "vikram.patel@company.com",
-  "managerComments": "Leave approved. Please ensure your tasks are handed over.",
-  "approvalTimestamp": "2026-11-23T14:15:00Z"
-}

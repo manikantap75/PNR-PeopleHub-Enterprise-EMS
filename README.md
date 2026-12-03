@@ -8,7 +8,17 @@
 
 An enterprise-grade, cloud-native **Employee Management System (EMS)** designed for a fictional IT services and consulting organization with 250 synthetic employees across **Hyderabad**, **Bengaluru**, **Chennai**, and **Pune**.
 
-Built according to the official **PeopleHub Master Project Blueprint (Version 1.0)**, implementing **30 normalized database tables**, **20 functional APEX modules**, **PL/SQL packages**, **ORDS REST APIs**, and **OIC Gen 3 / Process Automation (OPA)** orchestration.
+Built according to the official **PeopleHub Master Project Blueprint (Version 1.0)**, implementing **30 normalized database tables**, **PL/SQL business packages & triggers**, **ORDS REST APIs**, and a live **Oracle APEX (`App 105708`)** application, alongside **OIC Gen 3 / Process Automation (BPMN 2.0)** architecture specifications.
+
+---
+
+## 📸 Live Application Preview
+
+![PNR PeopleHub Executive Dashboard](08-Screenshots/dashboard-overview.png)
+
+*Live **PNR PeopleHub (`App 105708`)** running on Oracle APEX: KPI overview (`250` active employees, `218` present / `87.2%`, `12` on leave, `18` active projects), horizontal **Department Headcount** analytics chart, and 10 navigation modules.*
+
+> **Implementation Scope:** All **Oracle Database objects** (`30` `PNR_*` tables, `PL/SQL` packages, reporting views, audit triggers, `250` seeded employees), **ORDS REST APIs**, and **Oracle APEX (`f105708.sql`)** pages are **live and verified** on Oracle APEX. **OIC Gen 3 (`03-Oracle-OIC/`)** and **Process Automation BPMN 2.0 (`04-Process-Automation/`)** are **architected integration & workflow specifications** prepared for paid/trial OCI tenants.
 
 ---
 
@@ -90,19 +100,20 @@ Employee-Management-System/
 │   ├── 05_views_and_triggers.sql     # PNR_EMPLOYEE_V, PNR_HR_SUMMARY_V, PNR_AUDIT_TRG
 │   ├── 06_synthetic_seed_data.sql    # 250 deterministic employees across 4 cities
 │   └── 07_ords_rest_apis.sql         # 15 REST endpoints matching Blueprint Page 9
-├── 02-Oracle-APEX/                   # Universal Theme 42 styling & 20-page catalog
-│   ├── README.md                     # Page catalog (Pages 1 to 20) setup guide
+├── 02-Oracle-APEX/                   # Exported APEX app, Universal Theme styling & page catalog
+│   ├── README.md                     # Page catalog & setup guide
+│   ├── f105708.sql                   # Live exported Oracle APEX application (App 105708)
 │   └── theme_styles.css              # Custom corporate CSS (#14263F, #315F9E, #17835C)
 ├── 03-Oracle-OIC/                    # OIC Gen 3 orchestration & adapter specs
 │   ├── README.md                     # Connection inventory & integration flows
 │   ├── connections/                  # Connection configuration definitions
 │   └── schemas/                      # WSDLs, XSDs, and CSV attendance templates
-├── 04-Process-Automation/            # OPA BPMN 2.0 approval workflow
-│   ├── LeaveApprovalWorkflow.bpmn    # BPMN 2.0 XML definition
-│   └── README.md
-├── 07-Testing/                       # Complete acceptance test suite
-│   ├── acceptance_test_matrix.md     # 10 verification test cases
-│   └── PeopleHub_API_Collection.json # Postman test collection
+├── 04-Process-Automation/            # OPA BPMN 2.0 approval workflow spec
+│   └── LeaveApprovalWorkflow.bpmn    # BPMN 2.0 XML definition
+├── 07-Testing/                       # Acceptance verification matrix
+│   └── acceptance_test_matrix.md     # 10 verification test cases
+├── 08-Screenshots/                   # Verified UI screenshots
+│   └── dashboard-overview.png        # Live APEX Executive Dashboard (App 105708)
 ├── 09-Documentation/                 # Data dictionary & user guides
 │   └── Data_Dictionary.md            # Detailed schema documentation for all 30 tables
 └── README.md
